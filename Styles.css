@@ -4,22 +4,59 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    min-height: 100%;
+    background-color: #251536;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    /* line-height: 1.6;
-    color: #333; */
-    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
-    background-image: url('Media/Zaku.png');
-    min-height: 5%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    /* margin-top: 10vh; */
+    background: linear-gradient(135deg, #090b15, #251536);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-size: auto;
 }
 
 .container {
     max-width: 800px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #111f31;
+    color: #fff;
+    min-height: 70px;
+    box-shadow: #090b15 0px 4px 30px -10px;
+}
+.site-nav .nav-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.site-nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+.site-nav .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.site-nav .nav-links a:hover {
+    background: rgba(255,255,255,0.1);
 }
 
 .profile-card {
@@ -31,8 +68,6 @@ body {
     text-align: center;
     animation: fadeInUp 0.8s ease-out;
 }
-
-
 
 .profile-image {
     width: 250px;
@@ -47,13 +82,14 @@ body {
     font-weight: bold;
     color: white;
     box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    border: #252528 solid 3px;
 }
 
 .name {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    background: linear-gradient(180deg, #f12128, 	#752b44);
+    background: linear-gradient(180deg, #f12128, #752b44);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -121,7 +157,6 @@ body {
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 2rem;
-    
 }
 
 .social-link {
@@ -130,15 +165,17 @@ body {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.7rem 1.5rem;
-    background: #fff;
+    background: #c4bfbf;
     border: 2px solid #eee;
     border-radius: 10px;
     text-decoration: none;
-    color: #555;
+    color: #232222;
     transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    min-width: 200px;
+    min-width: 300px;
     text-align: center;
+    list-style: none;
+    display: inline;
 }
 
 .social-link:hover {
@@ -208,10 +245,6 @@ body.flipped .profile-card {
     perspective: 1200px;
 }
 
-body.flipped {
-    background-color: #111;
-}
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -227,34 +260,127 @@ body.flipped {
     .container {
         padding: 1rem;
     }
-
     .profile-card {
         padding: 2rem;
     }
-
     .name {
         font-size: 2rem;
     }
-
     .social-links {
         flex-direction: column;
         align-items: center;
     }
-
     .social-link {
         width: 100%;
         max-width: 300px;
         justify-content: center;
+        align-items: center;
     }
-
     .cta-buttons {
         flex-direction: column;
         align-items: center;
     }
-
     .btn {
         width: 100%;
         max-width: 300px;
         justify-content: center;
     }
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease;
+    z-index: 2000;
+}
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: #e0dbdb;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    max-width: 420px;
+    width: 80%;
+    min-height: 200px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    transform: translateY(10px) scale(0.98);
+    transition: transform .25s ease;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+.modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 150px;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #41b51a;
+    background-color: #ffffff;
+    border: #1b1c21 solid 2px;
+    border-radius: 5px;
+    padding: 6px 6px;
+}
+.modal-close:hover {
+    color: #016d01;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal form { width: 100%; }
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+    text-align: left;
+}
+
+.form-field input,
+.form-field textarea {
+    padding: 0.6rem 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+    color: #1b1c21;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: #B22222;
+    box-shadow: 0 0 0 3px rgba(178,34,34,0.15);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.form-actions .modal-close {
+    position: static;
+    top: auto;
+    right: auto;
 }
